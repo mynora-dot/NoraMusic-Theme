@@ -86,6 +86,8 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/v1/themes/validate-installed", s.validateInstalled)
 	m.HandleFunc("GET /admin", func(w http.ResponseWriter, r *http.Request) { http.Redirect(w, r, "/admin/", http.StatusFound) })
 	m.HandleFunc("GET /admin/", s.adminPage)
+	m.HandleFunc("GET /store/", s.storePage)
+	m.HandleFunc("GET /store/themes/{id}", s.storePage)
 	m.HandleFunc("GET /admin/v1/auth/bootstrap", s.bootstrap)
 	m.HandleFunc("POST /admin/v1/auth/register", s.register)
 	m.HandleFunc("POST /admin/v1/auth/login", s.login)

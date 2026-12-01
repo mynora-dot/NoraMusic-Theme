@@ -62,7 +62,7 @@ func (s *Server) publicThemes(w http.ResponseWriter, r *http.Request) {
 		x.Tags = store.ParseJSON[[]string](tags)
 		x.PreviewColors = store.ParseJSON[[]uint32](colors)
 		x.IsPackage = true
-		x.DownloadURL = fmt.Sprintf("api/v1/themes/%s/versions/%s/download", x.ID, x.Version)
+		x.DownloadURL = fmt.Sprintf("/api/v1/themes/%s/versions/%s/download", x.ID, x.Version)
 		items = append(items, x)
 	}
 	s.json(w, r, 200, map[string]any{"items": items, "limit": 200})
@@ -89,7 +89,7 @@ func (s *Server) publicTheme(w http.ResponseWriter, r *http.Request) {
 	}
 	x.PreviewColors = store.ParseJSON[[]uint32](colors)
 	x.IsPackage = true
-	x.DownloadURL = fmt.Sprintf("api/v1/themes/%s/versions/%s/download", x.ID, x.Version)
+	x.DownloadURL = fmt.Sprintf("/api/v1/themes/%s/versions/%s/download", x.ID, x.Version)
 	s.json(w, r, 200, x)
 }
 func (s *Server) download(w http.ResponseWriter, r *http.Request) {
